@@ -17,4 +17,4 @@
 - `fonts/` — 로컬 글꼴(없어도 Google Fonts로 표시됩니다)
 - `.nojekyll` — GitHub Pages가 Jekyll로 파일을 건너뛰지 않게 합니다
 
-업데이트는 데스크 컴퓄터의 `/workspace/trading-desk/stocks-dashboard/publish.sh`가 빌드한 뒤 이 저장소 `main` 루트에 올립니다.
+업데이트는 데스크 컴퓨터의 `/workspace/trading-desk/stocks-dashboard/publish.sh`가 빌드한 뒤 이 저장소 `main` 루트에 올립니다.
