@@ -10,6 +10,16 @@
 
 이 페이지의 숫자는 사실 정리일 뿐 **투자 조언이 아닙니다.**
 
+## GitHub Pages 켜기 (한 번만)
+
+저장소와 파일은 이미 공개되어 있습니다. GitHub Actions의 기본 토큰으로는 Pages를 처음 켤 수 없어서(HTTP 403), 아래를 **한 번만** 해 주세요.
+
+1. [Pages 설정](https://github.com/ohbb0411-web/stock-dashboard/settings/pages)을 엽니다.
+2. Build and deployment → Source에서 **Deploy from a branch**를 고릅니다.
+3. Branch는 **main**, folder는 **/ (root)** 로 두고 Save를 누릅니다.
+
+1–2분 뒤 https://ohbb0411-web.github.io/stock-dashboard/ 에서 최신 스냅샷이 열립니다. 이후 아침 업데이트는 이 주소에 자동으로 반영됩니다.
+
 ## 구성
 
 - `index.html` — 대시보드 (스냅샷 데이터가 포함되어 있습니다)
@@ -17,4 +27,4 @@
 - `fonts/` — 로컬 글꼴(없어도 Google Fonts로 표시됩니다)
 - `.nojekyll` — GitHub Pages가 Jekyll로 파일을 건너뛰지 않게 합니다
 
-업데이트는 데스크 컴퓨터의 `/workspace/trading-desk/stocks-dashboard/publish.sh`가 빌드한 뒤 이 저장소 `main` 루트에 올립니다.
+업데이트는 데스크 컴퓨터의 `/workspace/trading-desk/stocks-dashboard/publish.sh`가 빌드한 뒤 이 저장소 `main` 루트에 올립니다. 이 박스에는 `git push` 자격이 없어서, 올린 파일은 GitHub 커넥터의 `push_files`로 `index.html`과 `data/quotes.json`을 갱신합니다.
