@@ -953,6 +953,57 @@
     .sheet-header { padding: 0.65rem 1.15rem 0.9rem; }
     .sheet-body { padding: 0.95rem 1.15rem calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
   }
+
+  /* Visitor favorites */
+  .ticker { display: flex; align-items: center; gap: 0.3rem; }
+  .fav-star { appearance: none; border: 0; background: transparent; color: var(--text-3); display: inline-flex; align-items: center; justify-content: center; align-self: center; flex-shrink: 0; width: 2rem; height: 2rem; margin: -0.22rem 0; padding: 0; border-radius: 50%; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; }
+  .fav-star svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+  .fav-star:hover { background: var(--surface-hover); color: #B77900; }
+  .fav-star.active, .fav-star.active:hover { color: var(--fav-color, #BD7C00); }
+  .fav-star.active svg { fill: #F5B301; stroke: #C58A00; }
+  :root { --fav-color: #BD7C00; }
+  :root[data-theme="dark"] { --fav-color: #FFD54A; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fav-color: #FFD54A; } }
+  .fav-star:focus-visible, .favorites-box :focus-visible, .suggestion-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .favorites-box { flex: 1 1 15rem; min-width: 0; align-self: center; width: 100%; appearance: none; display: flex; align-items: center; gap: 0.35rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-pill); padding: 0 0.4rem 0 0.95rem; font-size: 0.88rem; font-family: inherit; font-weight: 400; line-height: normal; color: var(--text); box-shadow: var(--shadow-card); outline: none; transition: border-color 0.15s ease; overflow-x: auto; overflow-y: hidden; white-space: nowrap; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .favorites-box::-webkit-scrollbar { display: none; }
+  .favorites-box:focus-within { border-color: var(--accent); }
+  .favorites-empty { color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fav-chip { display: inline-flex; align-items: center; flex-shrink: 0; background: var(--surface-sub); border: 1px solid var(--border); border-radius: var(--radius-pill); }
+  .fav-chip button { appearance: none; border: 0; background: transparent; font-family: inherit; font-size: 0.84rem; line-height: 1.2; color: var(--text); cursor: pointer; padding: 0.2rem 0.2rem; border-radius: var(--radius-pill); }
+  .fav-chip .fav-chip-link { display: inline-flex; align-items: center; gap: 0.25rem; padding-left: 0.55rem; font-weight: 700; }
+  .fav-chip .fav-chip-remove { padding: 0.2rem 0.5rem 0.2rem 0.25rem; color: var(--text-3); font-size: 1rem; line-height: 1; }
+  .fav-chip button:hover { background: var(--surface-hover); color: var(--text); }
+  .fav-chip-star { color: #D69B00; }
+  .favorites-section { margin-bottom: 1.15rem; }
+  .favorites-section[hidden] { display: none; }
+  .card.fav-highlight, .index-card.fav-highlight { border-color: var(--accent); }
+
+  .search-suggestions { position: absolute; top: calc(100% + 0.4rem); right: 0; width: max(100%, 20rem); max-height: 20rem; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-sheet); padding: 0.35rem; z-index: 40; }
+  .search-suggestions[hidden] { display: none; }
+  .suggestion { display: flex; align-items: center; gap: 0.2rem; border-radius: 0.8rem; padding: 0.1rem 0.35rem 0.1rem 0.65rem; }
+  .suggestion:hover { background: var(--surface-sub); }
+  .suggestion-link { appearance: none; border: 0; background: transparent; padding: 0.45rem 0; color: var(--text); font-family: inherit; font-size: 0.88rem; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 0.4rem; }
+  .suggestion-sym { font-weight: 800; white-space: nowrap; }
+  .suggestion-name { appearance: none; border: 0; background: transparent; flex: 1; min-width: 0; text-align: left; color: var(--text-2); font-family: inherit; font-size: 0.84rem; cursor: pointer; padding: 0.45rem 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 0.4rem; }
+  .suggestion .fav-star { margin: 0; }
+  .suggestion-name:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .suggestion-empty { padding: 0.65rem; color: var(--text-3); font-size: 0.88rem; }
+
+  @media (min-width: 769px) and (max-width: 959px) { .tabs { flex: 0 0 100%; } }
+  @media (min-width: 769px) and (max-width: 1180px) {
+    .favorites-box { flex: 1 1 15rem; }
+    .search-wrap { flex: 0 1 13rem; }
+    .search-suggestions { width: 20rem; }
+  }
+  @media (max-width: 768px) {
+    .tabs { width: 100%; }
+    .favorites-box { flex: 0 0 auto; }
+    .search-suggestions { width: 100%; }
+  }
+
+  .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
 </style>
 </head>
 <body>
@@ -981,13 +1032,23 @@
   </header>
 
   <section class="indices" id="indicesWrap" aria-label="주요 지수"></section>
+  <section class="favorites-section" id="favoritesWrap" aria-labelledby="favoritesTitle" hidden>
+    <div class="section-head">
+      <h2 class="section-title" id="favoritesTitle">즐겨찾기</h2>
+      <span class="section-meta" id="favoritesMeta"></span>
+    </div>
+    <div class="grid" id="favoritesGrid"></div>
+  </section>
+
   <section id="picksWrap" aria-label="오늘의 관심 종목"></section>
 
   <nav class="nav-bar" aria-label="섹터 페이지 이동">
     <div class="tabs" id="pageTabs" role="tablist"></div>
+    <div class="favorites-box" id="favoritesBox" role="region" aria-label="즐겨찾기 종목"><span class="favorites-empty">☆ 즐겨찾기한 종목이 여기에 표시돼요</span></div>
     <div class="search-wrap">
-      <input type="search" class="search-input" id="searchInput" placeholder="티커 또는 종목명 검색…" autocomplete="off" aria-label="종목 검색">
+      <input type="search" class="search-input" id="searchInput" aria-controls="searchSuggestions" aria-expanded="false" placeholder="티커 또는 종목명 검색…" autocomplete="off" aria-label="종목 검색">
       <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기">✕</button>
+      <div class="search-suggestions" id="searchSuggestions" aria-label="검색 추천 종목" hidden></div>
     </div>
   </nav>
 
@@ -1008,6 +1069,8 @@
     5분마다 최신 스냅샷을 자동으로 확인합니다 · 리서치 참고용이며 투자 조언이 아닙니다
   </footer>
 </div>
+
+<div id="favoritesStatus" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></div>
 
 <!-- One UI News Popup / Bottom Sheet -->
 <div class="sheet-backdrop" id="newsSheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
@@ -1160,7 +1223,7 @@ window.BAKED_DATA = {"updated":"2026-12-30T10:44:58.347934+09:00","updated_kst":
       return `<article class="index-card">
         <div class="index-top">
           <div class="index-id">
-            <span class="index-sym">${esc(sym)}</span>
+            <span class="index-sym">${esc(sym)}</span>${favStar(sym)}
             <span class="index-name">${esc(q.name_ko || q.name || "")}</span>
           </div>
           <div class="index-price-wrap num">
@@ -1264,7 +1327,7 @@ window.BAKED_DATA = {"updated":"2026-12-30T10:44:58.347934+09:00","updated_kst":
     return `<article class="card" data-ticker="${esc(sym)}">
       <div class="card-top">
         <div class="id-col">
-          <div class="ticker">${esc(sym)}</div>
+          <div class="ticker"><span>${esc(sym)}</span>${favStar(sym)}</div>
           <div class="name-ko" title="${esc(q.name || q.name_ko || "")}">${esc(q.name_ko || q.name || sym)}</div>
         </div>
         <div class="price-col">
@@ -1288,6 +1351,7 @@ window.BAKED_DATA = {"updated":"2026-12-30T10:44:58.347934+09:00","updated_kst":
     const pages = DATA.pages || [];
     const maxP = pages.length || 5;
     currentPage = Math.max(1, Math.min(maxP, pageNum || 1));
+    renderSuggestions();
     const session = (DATA.market && DATA.market.session) || "closed";
     const grid = $("#cardsGrid");
     const secTitle = $("#sectionTitle");
@@ -1334,6 +1398,7 @@ window.BAKED_DATA = {"updated":"2026-12-30T10:44:58.347934+09:00","updated_kst":
 
   function goPage(p, scrollTop){
     searchQuery = "";
+    closeSuggestions();
     const inp = $("#searchInput");
     const clr = $("#searchClear");
     if(inp) inp.value = "";
@@ -1473,6 +1538,7 @@ window.BAKED_DATA = {"updated":"2026-12-30T10:44:58.347934+09:00","updated_kst":
   if(searchClear){
     searchClear.addEventListener("click", () => {
       searchQuery = "";
+      closeSuggestions();
       if(searchInput){ searchInput.value = ""; searchInput.focus(); }
       searchClear.classList.remove("show");
       renderPage(currentPage);
@@ -1499,6 +1565,261 @@ window.BAKED_DATA = {"updated":"2026-12-30T10:44:58.347934+09:00","updated_kst":
     else if(ev.key === "End"){ ev.preventDefault(); goPage(5, true); }
   });
 
+
+  // Visitor favorites: stored only in this browser.
+  const FAV_KEY = "oneui_stock_favorites";
+  let favorites = [];
+  let favMemoryOnly = false;
+  let suggestionsOpen = false;
+
+  function loadFavorites(){
+    if(favMemoryOnly) return;
+    try {
+      const raw = localStorage.getItem(FAV_KEY);
+      let parsed = [];
+      try { parsed = raw ? JSON.parse(raw) : []; } catch(e){}
+      favorites = Array.isArray(parsed)
+        ? Array.from(new Set(parsed.filter(s => typeof s === "string")))
+        : [];
+    } catch(e){}
+  }
+  loadFavorites();
+
+  const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.72 5.51 6.08.88-4.4 4.29 1.04 6.06L12 17.08l-5.44 2.86 1.04-6.06-4.4-4.29 6.08-.88L12 3.2z"/></svg>';
+  function favStar(sym){
+    const on = favorites.includes(sym);
+    const label = sym + (on ? " 즐겨찾기 삭제" : " 즐겨찾기 추가");
+    return '<button type="button" class="fav-star' + (on ? " active" : "") + '" data-fav-toggle="' + esc(sym) + '" aria-pressed="' + on + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' + STAR_SVG + '</button>';
+  }
+
+  function availableFavorites(){
+    return DATA ? favorites.filter(sym => !!lookupTicker(sym)) : [];
+  }
+
+  function scrollToStockCard(el){
+    if(!el) return;
+    const nav = document.querySelector(".nav-bar");
+    const offset = (nav ? nav.getBoundingClientRect().height : 0) + 12;
+    const targetY = window.scrollY + el.getBoundingClientRect().top;
+    const finalOffset = el.closest("#favoritesWrap") ? 12 : offset;
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({top: Math.max(0, targetY - finalOffset), behavior: reduced ? "instant" : "smooth"});
+    document.querySelectorAll(".fav-highlight").forEach(c => c.classList.remove("fav-highlight"));
+    el.classList.add("fav-highlight");
+    setTimeout(() => el.classList.remove("fav-highlight"), 1800);
+  }
+
+  function findCard(container, sym){
+    if(!container) return null;
+    return Array.from(container.querySelectorAll("[data-ticker]")).find(el => el.getAttribute("data-ticker") === sym) || null;
+  }
+
+  function renderFavorites(){
+    if(!DATA) return;
+    const box = $("#favoritesBox");
+    const section = $("#favoritesWrap");
+    const grid = $("#favoritesGrid");
+    const list = availableFavorites();
+    const session = (DATA.market && DATA.market.session) || "closed";
+    if(box){
+      const left = box.scrollLeft;
+      box.innerHTML = list.length ? list.map(sym => {
+        const q = lookupTicker(sym);
+        return '<span class="fav-chip"><button type="button" class="fav-chip-link" data-fav-go="' + esc(sym) + '" title="' + esc((q.name_ko || q.name || sym)) + ' 카드로 이동"><span class="fav-chip-star" aria-hidden="true">★</span>' + esc(sym) + '</button><button type="button" class="fav-chip-remove" data-fav-remove="' + esc(sym) + '" aria-label="' + esc(sym) + ' 즐겨찾기 삭제" title="' + esc(sym) + ' 즐겨찾기 삭제">×</button></span>';
+      }).join("") : '<span class="favorites-empty">☆ 즐겨찾기한 종목이 여기에 표시돼요</span>';
+      box.scrollLeft = left;
+    }
+    if(section && grid){
+      section.hidden = list.length === 0;
+      grid.innerHTML = list.map(sym => renderCard(sym, lookupTicker(sym), session)).join("");
+      const meta = $("#favoritesMeta");
+      if(meta) meta.textContent = list.length + "종목 · 이 브라우저에 저장";
+    }
+    document.querySelectorAll("[data-fav-toggle]").forEach(btn => {
+      const sym = btn.getAttribute("data-fav-toggle");
+      const on = favorites.includes(sym);
+      const label = sym + (on ? " 즐겨찾기 삭제" : " 즐겨찾기 추가");
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    });
+  }
+
+  function setFavorite(sym, on, trigger){
+    if(!DATA || !lookupTicker(sym)) return;
+    loadFavorites();
+    const focusRegion = trigger ? trigger.closest("#favoritesBox, #favoritesWrap") : null;
+    const focusIndex = Math.max(0, availableFavorites().indexOf(sym));
+    const was = favorites.includes(sym);
+    if(on && !was) favorites.push(sym);
+    if(!on && was) favorites = favorites.filter(s => s !== sym);
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+      favMemoryOnly = false;
+    } catch(e){ favMemoryOnly = true; }
+    renderFavorites();
+    if(trigger && !trigger.isConnected){
+      if(focusRegion && !focusRegion.hidden){
+        const buttons = focusRegion.querySelectorAll(focusRegion.id === "favoritesBox" ? "[data-fav-go]" : "[data-fav-toggle]");
+        const next = buttons[Math.max(0, Math.min(buttons.length - 1, focusIndex))];
+        if(next) next.focus({preventScroll:true});
+        else $("#searchInput").focus({preventScroll:true});
+      } else {
+        $("#searchInput").focus({preventScroll:true});
+      }
+    }
+    const status = $("#favoritesStatus");
+    if(status) status.textContent = sym + (on ? " 종목을 즐겨찾기에 추가했습니다." : " 종목을 즐겨찾기에서 삭제했습니다.");
+  }
+
+  function closeSuggestions(){
+    suggestionsOpen = false;
+    const dd = $("#searchSuggestions");
+    if(dd) dd.hidden = true;
+    const inp = $("#searchInput");
+    if(inp) inp.setAttribute("aria-expanded", "false");
+  }
+
+  function renderSuggestions(){
+    const dd = $("#searchSuggestions");
+    const inp = $("#searchInput");
+    if(!dd || !inp) return;
+    if(!DATA || !searchQuery || !suggestionsOpen){
+      dd.hidden = true;
+      inp.setAttribute("aria-expanded", "false");
+      return;
+    }
+    const q = searchQuery.toLowerCase();
+    const matches = Object.keys(DATA.quotes || {}).filter(sym => {
+      const it = DATA.quotes[sym];
+      return sym.toLowerCase().includes(q) || (it.name_ko || "").toLowerCase().includes(q) || (it.name || "").toLowerCase().includes(q);
+    });
+    const rank = sym => sym.toLowerCase() === q ? 0 : sym.toLowerCase().startsWith(q) ? 1 : sym.toLowerCase().includes(q) ? 2 : 3;
+    matches.sort((a,b) => rank(a) - rank(b));
+    const top = dd.scrollTop;
+    dd.innerHTML = matches.length ? matches.map(sym => {
+      const it = DATA.quotes[sym];
+      return '<div class="suggestion" data-suggestion="' + esc(sym) + '"><button type="button" class="suggestion-link" data-suggestion-go="' + esc(sym) + '"><span class="suggestion-sym">' + esc(sym) + '</span></button>' + favStar(sym) + '<button type="button" class="suggestion-name" data-suggestion-go="' + esc(sym) + '" tabindex="-1">' + esc(it.name_ko || it.name || sym) + '</button></div>';
+    }).join("") : '<div class="suggestion-empty">일치하는 종목이 없습니다.</div>';
+    dd.hidden = false;
+    dd.scrollTop = top;
+    inp.setAttribute("aria-expanded", "true");
+  }
+
+
+  document.addEventListener("click", ev => {
+    if(!(ev.target instanceof Element)) return;
+    const star = ev.target.closest("[data-fav-toggle]");
+    if(star){
+      ev.preventDefault();
+      const sym = star.getAttribute("data-fav-toggle");
+      loadFavorites();
+      setFavorite(sym, !favorites.includes(sym), star);
+      return;
+    }
+    const remove = ev.target.closest("[data-fav-remove]");
+    if(remove){
+      setFavorite(remove.getAttribute("data-fav-remove"), false, remove);
+      return;
+    }
+    const go = ev.target.closest("[data-fav-go]");
+    if(go){
+      closeSuggestions();
+      scrollToStockCard(findCard($("#favoritesGrid"), go.getAttribute("data-fav-go")));
+      return;
+    }
+    const suggestion = ev.target.closest("[data-suggestion-go]");
+    if(suggestion){
+      closeSuggestions();
+      scrollToStockCard(findCard($("#cardsGrid"), suggestion.getAttribute("data-suggestion-go")));
+      return;
+    }
+    if(!ev.target.closest(".search-wrap")) closeSuggestions();
+  });
+
+  const searchWrap = document.querySelector(".search-wrap");
+  const favSearch = $("#searchInput");
+  const favoritesBox = $("#favoritesBox");
+  if(favSearch){
+    favSearch.addEventListener("input", () => {
+      suggestionsOpen = !!searchQuery;
+      renderSuggestions();
+      $("#searchSuggestions").scrollTop = 0;
+    });
+    favSearch.addEventListener("focus", () => {
+      suggestionsOpen = !!searchQuery;
+      renderSuggestions();
+    });
+    favSearch.addEventListener("click", () => {
+      if(searchQuery && !suggestionsOpen){
+        suggestionsOpen = true;
+        renderSuggestions();
+      }
+    });
+    favSearch.addEventListener("keydown", ev => {
+      if(ev.key === "ArrowDown" && !$("#searchSuggestions").hidden){
+        const first = $("#searchSuggestions button");
+        if(first){ ev.preventDefault(); first.focus(); }
+      } else if(ev.key === "Enter" && !ev.isComposing && !$("#searchSuggestions").hidden){
+        ev.preventDefault();
+        closeSuggestions();
+      }
+    });
+  }
+  if(searchWrap){
+    searchWrap.addEventListener("focusout", ev => {
+      if(ev.relatedTarget && !searchWrap.contains(ev.relatedTarget)) closeSuggestions();
+    });
+  }
+  document.addEventListener("keydown", ev => {
+    if(ev.key === "Escape" && suggestionsOpen){
+      ev.preventDefault();
+      ev.stopPropagation();
+      closeSuggestions();
+      if(favSearch && document.activeElement !== favSearch) favSearch.focus({preventScroll:true});
+      closeSuggestions();
+    }
+    if(ev.target instanceof Element && ev.target.closest("#favoritesBox, #searchSuggestions")){
+      if(["ArrowLeft","ArrowRight","Home","End"].includes(ev.key)){
+        ev.stopPropagation();
+        if(ev.target.closest("#favoritesBox")){
+          if(ev.key === "ArrowLeft") favoritesBox.scrollLeft -= 120;
+          if(ev.key === "ArrowRight") favoritesBox.scrollLeft += 120;
+        }
+      }
+    }
+  }, true);
+
+  if(favoritesBox){
+    favoritesBox.addEventListener("wheel", ev => {
+      if(Math.abs(ev.deltaY) > Math.abs(ev.deltaX) && favoritesBox.scrollWidth > favoritesBox.clientWidth){
+        const max = favoritesBox.scrollWidth - favoritesBox.clientWidth;
+        if((ev.deltaY < 0 && favoritesBox.scrollLeft > 0) || (ev.deltaY > 0 && favoritesBox.scrollLeft < max - 1)){
+          ev.preventDefault();
+          favoritesBox.scrollLeft += ev.deltaY;
+        }
+      }
+    }, {passive:false});
+  }
+
+  function syncFavoritesHeight(){
+    if(favSearch && favoritesBox){
+      const h = favSearch.getBoundingClientRect().height;
+      if(h > 0) favoritesBox.style.height = h + "px";
+    }
+  }
+  syncFavoritesHeight();
+  if(window.ResizeObserver && favSearch) new ResizeObserver(syncFavoritesHeight).observe(favSearch);
+  window.addEventListener("resize", syncFavoritesHeight);
+
+  window.addEventListener("storage", ev => {
+    if(ev.key === FAV_KEY || ev.key === null){
+      loadFavorites();
+      if(DATA) renderFavorites();
+    }
+  });
+
   function renderShell(data){
     const m = data.market || {};
     const dot = $("#marketDot");
@@ -1512,12 +1833,14 @@ window.BAKED_DATA = {"updated":"2026-12-30T10:44:58.347934+09:00","updated_kst":
     const when = $("#updatedWhen");
     if(when) when.textContent = "업데이트 " + (data.updated_kst || data.updated || "—");
     renderIndices(data);
+    renderFavorites();
     renderPicks(data);
   }
 
   function apply(data){
     if(!data || !data.quotes) return;
     DATA = data;
+    loadFavorites();
     renderShell(data);
     renderPage(parseHash());
   }
