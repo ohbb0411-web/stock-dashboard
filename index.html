@@ -1004,10 +1004,190 @@
   }
 
   .search-input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+  /* ===== v5: favorites sidebar, drawer, detail popup, full-ticker search ===== */
+  .fav-side { display: none; }
+  .fav-fab { display: none; }
+  .fav-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .fav-panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+    padding: 0.95rem 0.8rem 0.7rem 1.05rem;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .fav-panel-title { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; }
+  .fav-panel-title .fav-star-ico { color: #F5B301; }
+  .fav-count { font-size: 0.78rem; font-weight: 700; color: var(--accent-text); background: var(--accent-soft); border-radius: var(--radius-pill); padding: 0.05rem 0.5rem; }
+  .fav-panel-close { appearance: none; border: 0; background: var(--surface-sub); color: var(--text-2); width: 2.1rem; height: 2.1rem; border-radius: 50%; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+  .fav-side .fav-panel-close { display: none; }
+  .fav-list { list-style: none; margin: 0; padding: 0.45rem; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 0.2rem; min-height: 0; }
+  .fav-item { display: flex; align-items: stretch; border-radius: 1rem; position: relative; transition: background 0.15s ease; }
+  .fav-item:hover { background: var(--surface-sub); }
+  .fav-item.dragging { opacity: 0.45; }
+  .fav-item.drop-before::before, .fav-item.drop-after::after { content: ""; position: absolute; left: 0.6rem; right: 0.6rem; height: 2px; background: var(--accent); border-radius: 2px; }
+  .fav-item.drop-before::before { top: -2px; }
+  .fav-item.drop-after::after { bottom: -2px; }
+  .fav-item-main { appearance: none; border: 0; background: transparent; flex: 1; min-width: 0; text-align: left; font-family: inherit; color: var(--text); cursor: pointer; padding: 0.55rem 0.2rem 0.55rem 0.65rem; border-radius: 1rem; display: flex; flex-direction: column; gap: 0.1rem; }
+  .fav-item-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem; }
+  .fav-item-sym { font-weight: 800; font-size: 0.95rem; letter-spacing: -0.01em; }
+  .fav-item-name { font-size: 0.78rem; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fav-item-price { font-size: 0.86rem; font-weight: 700; }
+  .fav-item-chg { font-size: 0.8rem; font-weight: 700; }
+  .fav-item-chg.up, .fav-item-price.up { color: var(--up); }
+  .fav-item-chg.dn { color: var(--dn); }
+  .fav-item-chg.flat { color: var(--flat); }
+  .fav-item-off { font-size: 0.72rem; color: var(--text-3); font-weight: 600; }
+  .fav-item-x { appearance: none; border: 0; background: transparent; color: var(--text-3); width: 1.9rem; flex-shrink: 0; cursor: pointer; font-size: 0.95rem; border-radius: 0.8rem; align-self: center; height: 1.9rem; margin-right: 0.3rem; display: inline-flex; align-items: center; justify-content: center; }
+  .fav-item-x:hover { background: var(--surface-hover); color: var(--text); }
+  .fav-item-main:focus-visible, .fav-item-x:focus-visible, .fav-fab:focus-visible, .fav-panel-close:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .fav-empty { padding: 1.3rem 0.9rem 1.4rem; text-align: center; color: var(--text-3); font-size: 0.84rem; line-height: 1.55; }
+  .fav-empty .fav-empty-star { display: block; font-size: 1.8rem; color: #F5B301; margin-bottom: 0.3rem; }
+  .fav-panel-foot { padding: 0.55rem 1rem 0.75rem; font-size: 0.72rem; color: var(--text-3); border-top: 1px solid var(--border); flex-shrink: 0; }
+
+  @media (min-width: 1280px) {
+    body { display: flex; justify-content: center; align-items: flex-start; padding: 0 0.75rem; }
+    .fav-side {
+      display: block;
+      position: sticky;
+      top: 0.85rem;
+      flex: 0 0 13.5rem;
+      width: 13.5rem;
+      margin-top: 1.75rem;
+      margin-right: 0.9rem;
+      max-height: calc(100vh - 1.7rem);
+      z-index: 20;
+    }
+    .fav-side .fav-panel { max-height: calc(100vh - 1.7rem); }
+    .wrap { flex: 0 1 82rem; min-width: 0; margin: 0; }
+  }
+  @media (min-width: 1280px) and (max-width: 1500px) {
+    .fav-side { flex-basis: 12.5rem; width: 12.5rem; margin-right: 0.7rem; }
+  }
+
+  @media (max-width: 1279px) {
+    .fav-fab {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      position: fixed; left: 0.8rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      appearance: none; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text);
+      height: 3rem; padding: 0 0.95rem 0 0.8rem; border-radius: var(--radius-pill);
+      font-family: inherit; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    }
+    .fav-fab .fav-star-ico { color: #F5B301; font-size: 1.2rem; }
+    .fav-drawer-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: var(--backdrop);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .fav-drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .fav-drawer {
+      position: fixed; top: 0; bottom: 0; left: 0; z-index: 81;
+      width: min(20rem, 86vw);
+      padding: 0.75rem;
+      transform: translateX(-105%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      visibility: hidden;
+    }
+    .fav-drawer.open { transform: translateX(0); visibility: visible; }
+    .fav-drawer .fav-panel { flex: 1; max-height: 100%; border-radius: 1.5rem; box-shadow: var(--shadow-sheet); }
+    .fav-drawer { align-items: flex-start; }
+  }
+  .fav-drawer-backdrop, .fav-drawer { }
+  @media (min-width: 1280px) { .fav-drawer-backdrop, .fav-drawer { display: none !important; } }
+
+  /* Search dropdown additions */
+  .search-wrap { flex: 0 1 17rem; }
+  .search-suggestions { width: max(100%, 24rem); max-height: 26rem; }
+  .suggestion { align-items: center; }
+  .suggestion.active { background: var(--surface-sub); }
+  .suggestion-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .suggestion-name { padding: 0.4rem 0 0; }
+  .suggestion-text .suggestion-name { display: block; }
+  .suggestion-sub { font-size: 0.72rem; color: var(--text-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: 0.35rem; }
+  .suggestion-link { flex-direction: column; align-items: flex-start; gap: 0; padding: 0.4rem 0; min-width: 4.6rem; }
+  .suggestion-board { font-size: 0.66rem; font-weight: 700; color: var(--accent-text); background: var(--accent-soft); border-radius: var(--radius-pill); padding: 0 0.4rem; margin-left: 0.3rem; }
+  .suggestion-note { padding: 0.45rem 0.65rem; color: var(--text-3); font-size: 0.76rem; border-top: 1px solid var(--border); margin-top: 0.25rem; }
+  .suggestion-off { appearance: none; border: 0; background: transparent; flex: 1; min-width: 0; text-align: left; font-family: inherit; color: var(--text); cursor: pointer; padding: 0; display: flex; align-items: center; gap: 0.5rem; }
+  @media (max-width: 768px) { .search-suggestions { width: 100%; } }
+
+  /* Detail popup (favorite click) */
+  .detail-backdrop {
+    position: fixed; inset: 0; z-index: 110;
+    background: var(--backdrop);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 1.25rem;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.28s ease;
+  }
+  .detail-backdrop.open { opacity: 1; pointer-events: auto; }
+  .detail-backdrop[hidden] { display: none; }
+  .detail-pop {
+    width: min(44rem, 100%);
+    max-height: 88vh;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 1.75rem;
+    box-shadow: var(--shadow-sheet);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    will-change: transform, clip-path;
+  }
+  .detail-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.9rem 1rem 0.6rem 1.35rem; flex-shrink: 0; }
+  .detail-head-title { font-size: 0.9rem; font-weight: 800; color: var(--text-2); display: inline-flex; gap: 0.35rem; align-items: center; }
+  .detail-body { padding: 0 1rem 1.1rem; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 0.9rem; }
+  .detail-body .card, .detail-body .index-card { box-shadow: none; }
+  .detail-more { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.1rem 1.25rem; display: flex; flex-direction: column; gap: 0.9rem; }
+  .offboard-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.3rem 1.35rem; display: flex; flex-direction: column; gap: 0.8rem; }
+  .offboard-top { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .offboard-sym { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+  .offboard-name { font-size: 1rem; color: var(--text-2); font-weight: 600; }
+  .offboard-ex { font-size: 0.76rem; font-weight: 700; color: var(--text-3); background: var(--surface-sub); border-radius: var(--radius-pill); padding: 0.1rem 0.55rem; }
+  .offboard-note { background: var(--surface-tint); border-radius: var(--radius-lg); padding: 0.85rem 1rem; color: var(--text-2); font-size: 0.92rem; font-weight: 600; }
+  .offboard-links { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .offboard-links a { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.55rem 0.95rem; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent-text); font-weight: 700; font-size: 0.88rem; }
+  .offboard-links a:hover { filter: brightness(0.96); }
+  @media (max-width: 768px) {
+    .detail-backdrop { padding: 0.6rem; align-items: center; }
+    .detail-pop { max-height: 92dvh; border-radius: 1.5rem; }
+    .detail-body { padding: 0 0.6rem 0.8rem; }
+    .detail-more { padding: 0.95rem 1rem; border-radius: 1.45rem; }
+  }
+
+  /* News sheet expanding animation is driven by the Web Animations API */
+  .sheet-backdrop.anim .sheet, .sheet-backdrop.anim { transition: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fav-drawer, .fav-drawer-backdrop, .detail-backdrop, .sheet-backdrop, .sheet { transition: none !important; }
+  }
+
 </style>
 </head>
 <body>
-<div class="wrap">
+  <aside class="fav-side" id="favSide" aria-label="즐겨찾기">
+    <div class="fav-panel">
+      <div class="fav-panel-head">
+        <span class="fav-panel-title"><span class="fav-star-ico" aria-hidden="true">★</span>즐겨찾기 <span class="fav-count num" data-fav-count hidden></span></span>
+        <button type="button" class="fav-panel-close" data-drawer-close aria-label="즐겨찾기 닫기">✕</button>
+      </div>
+      <ul class="fav-list" data-fav-list aria-label="즐겨찾기 종목 목록" hidden></ul>
+      <div class="fav-empty" data-fav-empty><span class="fav-empty-star" aria-hidden="true">☆</span>아직 즐겨찾기한 종목이 없어요.<br>검색 결과나 종목 카드의 ☆를 눌러 추가해 보세요.</div>
+      <div class="fav-panel-foot">끌어서 순서 변경 · 이 브라우저에 저장</div>
+    </div>
+  </aside>
+  <div class="wrap">
   <header class="hero">
     <div class="hero-left">
       <div class="hero-eyebrow">
@@ -1032,19 +1212,10 @@
   </header>
 
   <section class="indices" id="indicesWrap" aria-label="주요 지수"></section>
-  <section class="favorites-section" id="favoritesWrap" aria-labelledby="favoritesTitle" hidden>
-    <div class="section-head">
-      <h2 class="section-title" id="favoritesTitle">즐겨찾기</h2>
-      <span class="section-meta" id="favoritesMeta"></span>
-    </div>
-    <div class="grid" id="favoritesGrid"></div>
-  </section>
-
   <section id="picksWrap" aria-label="오늘의 관심 종목"></section>
 
   <nav class="nav-bar" aria-label="섹터 페이지 이동">
     <div class="tabs" id="pageTabs" role="tablist"></div>
-    <div class="favorites-box" id="favoritesBox" role="region" aria-label="즐겨찾기 종목"><span class="favorites-empty">☆ 즐겨찾기한 종목이 여기에 표시돼요</span></div>
     <div class="search-wrap">
       <input type="search" class="search-input" id="searchInput" aria-controls="searchSuggestions" aria-expanded="false" placeholder="티커 또는 종목명 검색…" autocomplete="off" aria-label="종목 검색">
       <button type="button" class="search-clear" id="searchClear" aria-label="검색어 지우기">✕</button>
@@ -1068,6 +1239,30 @@
   <footer class="footer-note">
     5분마다 최신 스냅샷을 자동으로 확인합니다 · 리서치 참고용이며 투자 조언이 아닙니다
   </footer>
+</div>
+
+<button type="button" class="fav-fab" id="favFab" aria-expanded="false" aria-controls="favDrawer" aria-label="즐겨찾기 열기"><span class="fav-star-ico" aria-hidden="true">★</span><span id="favFabCount" class="num"></span></button>
+<div class="fav-drawer-backdrop" id="favDrawerBackdrop"></div>
+<aside class="fav-drawer" id="favDrawer" aria-label="즐겨찾기" aria-hidden="true">
+  <div class="fav-panel">
+      <div class="fav-panel-head">
+        <span class="fav-panel-title"><span class="fav-star-ico" aria-hidden="true">★</span>즐겨찾기 <span class="fav-count num" data-fav-count hidden></span></span>
+        <button type="button" class="fav-panel-close" data-drawer-close aria-label="즐겨찾기 닫기">✕</button>
+      </div>
+      <ul class="fav-list" data-fav-list aria-label="즐겨찾기 종목 목록" hidden></ul>
+      <div class="fav-empty" data-fav-empty><span class="fav-empty-star" aria-hidden="true">☆</span>아직 즐겨찾기한 종목이 없어요.<br>검색 결과나 종목 카드의 ☆를 눌러 추가해 보세요.</div>
+      <div class="fav-panel-foot">끌어서 순서 변경 · 이 브라우저에 저장</div>
+    </div>
+</aside>
+
+<div class="detail-backdrop" id="detailBackdrop" role="dialog" aria-modal="true" aria-label="즐겨찾기 종목 상세" aria-hidden="true" hidden>
+  <div class="detail-pop" id="detailPop">
+    <div class="detail-head">
+      <span class="detail-head-title"><span class="fav-star-ico" style="color:#F5B301" aria-hidden="true">★</span>즐겨찾기 종목</span>
+      <button type="button" class="sheet-close" id="detailCloseBtn" aria-label="닫기">✕</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+  </div>
 </div>
 
 <div id="favoritesStatus" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></div>
@@ -1530,8 +1725,8 @@ window.BAKED_DATA = {"updated":"2026-12-30T10:44:58.347934+09:00","updated_kst":
   const searchClear = $("#searchClear");
   if(searchInput){
     searchInput.addEventListener("input", () => {
-      searchQuery = searchInput.value.trim();
-      if(searchClear) searchClear.classList.toggle("show", searchQuery.length > 0);
+      searchQuery = "";
+      if(searchClear) searchClear.classList.toggle("show", searchInput.value.trim().length > 0);
       renderPage(currentPage);
     });
   }
@@ -1743,16 +1938,16 @@ window.BAKED_DATA = {"updated":"2026-12-30T10:44:58.347934+09:00","updated_kst":
   const favoritesBox = $("#favoritesBox");
   if(favSearch){
     favSearch.addEventListener("input", () => {
-      suggestionsOpen = !!searchQuery;
+      suggestionsOpen = !!favSearch.value.trim();
       renderSuggestions();
       $("#searchSuggestions").scrollTop = 0;
     });
     favSearch.addEventListener("focus", () => {
-      suggestionsOpen = !!searchQuery;
+      suggestionsOpen = !!favSearch.value.trim();
       renderSuggestions();
     });
     favSearch.addEventListener("click", () => {
-      if(searchQuery && !suggestionsOpen){
+      if(favSearch.value.trim() && !suggestionsOpen){
         suggestionsOpen = true;
         renderSuggestions();
       }
@@ -1861,6 +2056,564 @@ window.BAKED_DATA = {"updated":"2026-12-30T10:44:58.347934+09:00","updated_kst":
     } catch(e){}
     if(!DATA && window.BAKED_DATA && window.BAKED_DATA.quotes) apply(window.BAKED_DATA);
   }
+
+
+  // ===== v5: full US ticker search, favorites sidebar/drawer, expanding detail popup =====
+  const REDUCED = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const WIDE = () => window.matchMedia("(min-width: 1280px)").matches;
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+  // ---- Full ticker index (lazy) ----
+  let ALL = null;            // [{sym,name,ex,ko,etf}]
+  let ALLMAP = null;
+  let allPromise = null;
+  let allFailed = false;
+  function normSym(s){ return String(s || "").trim().toUpperCase().replace(/\./g, "-").replace(/\$/g, "-P"); }
+  function loadAllTickers(){
+    if(ALL || allPromise) return allPromise;
+    if(location.protocol === "file:") return null;
+    allPromise = fetch("data/all_tickers.json", {cache:"default"}).then(r => {
+      if(!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(d => {
+      const xs = d.x || [];
+      ALL = (d.t || []).map(row => ({sym: row[0], name: row[1] || "", ex: xs[row[2]] || "", ko: row[3] || "", etf: row[4] === 1}));
+      ALLMAP = new Map(ALL.map(x => [x.sym, x]));
+      renderSuggestions();
+      renderFavorites();
+    }).catch(() => { allFailed = true; allPromise = null; renderSuggestions(); });
+    return allPromise;
+  }
+  function offInfo(sym){
+    const a = ALLMAP && ALLMAP.get(sym);
+    if(a) return a;
+    return {sym, name: "", ex: "", ko: "", etf: false};
+  }
+  function displayName(sym){
+    const q = lookupTicker(sym);
+    if(q) return q.name_ko || q.name || sym;
+    const a = offInfo(sym);
+    return a.ko || a.name || sym;
+  }
+  function isBoard(sym){ return !!lookupTicker(sym); }
+
+  // ---- Search across all US tickers ----
+  function searchAll(query){
+    const q = query.toLowerCase();
+    const qSym = normSym(query).toLowerCase();
+    const pool = new Map();
+    if(ALL) ALL.forEach(a => pool.set(a.sym, a));
+    // Board data wins for names; also covers the case where the index failed to load.
+    const addBoard = (sym, it) => {
+      const a = pool.get(sym) || {sym, name: it.name || "", ex: "", ko: "", etf: false};
+      pool.set(sym, Object.assign({}, a, {ko: it.name_ko || a.ko, name: a.name || it.name || "", board: true}));
+    };
+    if(DATA){
+      Object.keys(DATA.quotes || {}).forEach(s => addBoard(s, DATA.quotes[s]));
+      Object.keys(DATA.indices || {}).forEach(s => addBoard(s, DATA.indices[s]));
+    }
+    const out = [];
+    pool.forEach(a => {
+      const s = a.sym.toLowerCase();
+      const ko = (a.ko || "").toLowerCase();
+      const en = (a.name || "").toLowerCase();
+      let rank = -1;
+      if(s === qSym) rank = 0;
+      else if(s.startsWith(qSym)) rank = 1;
+      else if(ko && ko.replace(/\s/g, "").startsWith(q.replace(/\s/g, ""))) rank = 2;
+      else if(en.startsWith(q)) rank = 3;
+      else if(ko && ko.includes(q)) rank = 4;
+      else if(en.includes(q)) rank = 5;
+      else if(s.includes(qSym)) rank = 6;
+      if(rank >= 0) out.push({a, rank});
+    });
+    out.sort((x, y) => (x.rank - y.rank) || ((y.a.board ? 1 : 0) - (x.a.board ? 1 : 0)) || (x.a.sym.length - y.a.sym.length) || x.a.sym.localeCompare(y.a.sym));
+    return out.map(o => o.a);
+  }
+
+  renderSuggestions = function(){
+    const dd = $("#searchSuggestions");
+    const inp = $("#searchInput");
+    if(!dd || !inp) return;
+    if(!DATA || !inp.value.trim() || !suggestionsOpen){
+      dd.hidden = true;
+      inp.setAttribute("aria-expanded", "false");
+      return;
+    }
+    const matches = searchAll(inp.value.trim());
+    const top = dd.scrollTop;
+    const LIMIT = 40;
+    let html = matches.slice(0, LIMIT).map((a, i) => {
+      const sym = a.sym;
+      const board = isBoard(sym);
+      const primary = a.ko || a.name || sym;
+      const sub = [a.ko && a.name ? a.name : "", a.ex, a.etf ? "ETF" : ""].filter(Boolean).join(" · ");
+      return '<div class="suggestion" role="option" data-suggestion="' + esc(sym) + '">'
+        + '<button type="button" class="suggestion-off" data-suggestion-go="' + esc(sym) + '">'
+        + '<span class="suggestion-sym">' + esc(sym) + (board ? '<span class="suggestion-board">보드</span>' : '') + '</span>'
+        + '<span class="suggestion-text"><span class="suggestion-name">' + esc(primary) + '</span>'
+        + (sub ? '<span class="suggestion-sub">' + esc(sub) + '</span>' : '') + '</span>'
+        + '</button>' + favStar(sym) + '</div>';
+    }).join("");
+    if(!matches.length){
+      html = '<div class="suggestion-empty">' + (!ALL && !allFailed ? '전체 종목 목록을 불러오는 중…' : '일치하는 종목이 없습니다.') + '</div>';
+    } else {
+      const notes = [];
+      if(matches.length > LIMIT) notes.push(matches.length + '개 중 ' + LIMIT + '개 표시 · 검색어를 더 입력해 좁혀 보세요');
+      if(!ALL && !allFailed) notes.push('전체 종목 목록을 불러오는 중…');
+      if(allFailed) notes.push('전체 종목 목록을 불러오지 못해 보드 종목만 검색합니다.');
+      if(notes.length) html += '<div class="suggestion-note">' + esc(notes.join(' · ')) + '</div>';
+    }
+    dd.innerHTML = html;
+    dd.hidden = false;
+    dd.scrollTop = top;
+    inp.setAttribute("aria-expanded", "true");
+  };
+
+  function openBoardTicker(sym){
+    const q = lookupTicker(sym);
+    if(!q) return;
+    if(DATA.indices && DATA.indices[sym]){
+      const el = Array.from(document.querySelectorAll("#indicesWrap .index-card")).find(c => (c.querySelector(".index-sym") || {}).textContent === sym);
+      if(el){ scrollToStockCard(el); return; }
+    }
+    const pages = (DATA && DATA.pages) || [];
+    const pg = pages.find(p => (p.tickers || []).includes(sym));
+    if(pg && (pg.page !== currentPage || searchQuery)) goPage(pg.page, false);
+    requestAnimationFrame(() => scrollToStockCard(findCard($("#cardsGrid"), sym)));
+  }
+
+  // Typing no longer filters the grid, so the page below the search field never jumps.
+  if(searchInput){
+    searchInput.addEventListener("focus", loadAllTickers);
+    searchInput.addEventListener("input", loadAllTickers);
+    searchInput.setAttribute("placeholder", "미국 전체 티커·종목명 검색…");
+  }
+
+  // ---- Favorites: keep v4 key (array of ticker strings) ----
+  availableFavorites = function(){ return favorites.slice(); };
+
+  function saveFavorites(){
+    try { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); favMemoryOnly = false; }
+    catch(e){ favMemoryOnly = true; }
+  }
+
+  function favItemHtml(sym){
+    const q = lookupTicker(sym);
+    const name = displayName(sym);
+    let right = "", sub = "";
+    if(q){
+      const c = fmtChg(q.change_pct);
+      right = '<span class="fav-item-chg ' + c.cls + '">' + c.t + '</span>';
+      sub = '<span class="fav-item-row"><span class="fav-item-price num">' + fmtPrice(q.price) + '</span></span>';
+    } else {
+      const a = offInfo(sym);
+      right = '<span class="fav-item-off">보드 밖</span>';
+      sub = a.ex ? '<span class="fav-item-name">' + esc(a.ex) + '</span>' : '';
+    }
+    return '<li class="fav-item" draggable="true" data-fav-item="' + esc(sym) + '">'
+      + '<button type="button" class="fav-item-main" data-fav-open="' + esc(sym) + '" aria-haspopup="dialog" title="' + esc(sym + ' ' + name) + ' 상세 보기">'
+      + '<span class="fav-item-row"><span class="fav-item-sym">' + esc(sym) + '</span>' + right + '</span>'
+      + '<span class="fav-item-name">' + esc(name) + '</span>' + sub
+      + '</button>'
+      + '<button type="button" class="fav-item-x" data-fav-remove="' + esc(sym) + '" aria-label="' + esc(sym) + ' 즐겨찾기 삭제" title="삭제">✕</button>'
+      + '</li>';
+  }
+
+  renderFavorites = function(){
+    const list = favorites.slice();
+    const html = list.length
+      ? list.map(favItemHtml).join("")
+      : '';
+    document.querySelectorAll("[data-fav-list]").forEach(ul => {
+      const st = ul.scrollTop;
+      if(list.length){ ul.innerHTML = html; ul.hidden = false; }
+      else { ul.innerHTML = ""; ul.hidden = true; }
+      ul.scrollTop = st;
+    });
+    document.querySelectorAll("[data-fav-empty]").forEach(el => { el.hidden = list.length > 0; });
+    document.querySelectorAll("[data-fav-count]").forEach(el => { el.textContent = list.length ? String(list.length) : ""; el.hidden = !list.length; });
+    const fabN = $("#favFabCount");
+    if(fabN) fabN.textContent = list.length ? String(list.length) : "";
+    document.querySelectorAll("[data-fav-toggle]").forEach(btn => {
+      const sym = btn.getAttribute("data-fav-toggle");
+      const on = favorites.includes(sym);
+      const label = sym + (on ? " 즐겨찾기 삭제" : " 즐겨찾기 추가");
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    });
+  };
+
+  setFavorite = function(sym, on){
+    sym = normSym(sym);
+    if(!sym) return;
+    loadFavorites();
+    const was = favorites.includes(sym);
+    if(on && !was) favorites.push(sym);
+    if(!on && was) favorites = favorites.filter(s => s !== sym);
+    saveFavorites();
+    renderFavorites();
+    const status = $("#favoritesStatus");
+    if(status) status.textContent = sym + (on ? " 종목을 즐겨찾기에 추가했습니다." : " 종목을 즐겨찾기에서 삭제했습니다.");
+  };
+
+  // ---- Drawer (narrow screens) ----
+  function openDrawer(){
+    const d = $("#favDrawer"), b = $("#favDrawerBackdrop");
+    if(!d) return;
+    d.classList.add("open"); b.classList.add("open");
+    d.setAttribute("aria-hidden", "false");
+    $("#favFab").setAttribute("aria-expanded", "true");
+    document.body.classList.add("modal-open");
+    const c = d.querySelector(".fav-panel-close"); if(c) c.focus({preventScroll:true});
+  }
+  function closeDrawer(refocus){
+    const d = $("#favDrawer"), b = $("#favDrawerBackdrop");
+    if(!d || !d.classList.contains("open")) return;
+    d.classList.remove("open"); b.classList.remove("open");
+    d.setAttribute("aria-hidden", "true");
+    $("#favFab").setAttribute("aria-expanded", "false");
+    if(!detailOpen()) document.body.classList.remove("modal-open");
+    if(refocus) $("#favFab").focus({preventScroll:true});
+  }
+  const favFab = $("#favFab");
+  if(favFab) favFab.addEventListener("click", openDrawer);
+  const favDrawerBackdrop = $("#favDrawerBackdrop");
+  if(favDrawerBackdrop) favDrawerBackdrop.addEventListener("click", () => closeDrawer(true));
+  document.querySelectorAll("[data-drawer-close]").forEach(b => b.addEventListener("click", () => closeDrawer(true)));
+
+  // ---- Expanding popup animation (FLIP-like scale from the trigger) ----
+  function invertFrom(panel, origin){
+    const p = panel.getBoundingClientRect();
+    if(!origin || !p.width || !p.height) return null;
+    const o = origin.getBoundingClientRect();
+    if(!o.width || !o.height) return null;
+    const sx = Math.min(1, Math.max(0.05, o.width / p.width));
+    const sy = Math.min(1, Math.max(0.05, o.height / p.height));
+    const dx = (o.left + o.width / 2) - (p.left + p.width / 2);
+    const dy = (o.top + o.height / 2) - (p.top + p.height / 2);
+    const r = Math.min(o.height / 2, 24) / Math.max(sx, 0.05);
+    return {
+      transform: "translate(" + dx + "px," + dy + "px) scale(" + sx + "," + sy + ")",
+      clip: "inset(0% 0% 0% 0% round " + r + "px)"
+    };
+  }
+  function expandOpen(panel, origin){
+    if(REDUCED() || !panel.animate) return null;
+    const inv = invertFrom(panel, origin);
+    if(!inv) return panel.animate([{opacity:0},{opacity:1}], {duration:180});
+    return panel.animate([
+      {transform: inv.transform, opacity: 0.35, borderRadius: "1.2rem"},
+      {transform: "none", opacity: 1}
+    ], {duration: 320, easing: EASE});
+  }
+  function expandClose(panel, origin){
+    if(REDUCED() || !panel.animate) return Promise.resolve();
+    const inv = invertFrom(panel, origin);
+    const frames = inv
+      ? [{transform:"none", opacity:1}, {transform: inv.transform, opacity: 0, borderRadius: "1.2rem"}]
+      : [{opacity:1},{opacity:0}];
+    return panel.animate(frames, {duration: 260, easing: "cubic-bezier(0.4, 0, 0.6, 1)", fill: "forwards"}).finished.catch(() => {});
+  }
+
+  // ---- Detail popup ----
+  let detailTrigger = null;
+  let detailSym = null;
+  let detailClosing = false;
+  function detailOpen(){ const b = $("#detailBackdrop"); return !!b && b.classList.contains("open"); }
+
+  function moreNewsHtml(q){
+    const news = q.news || {key:null, latest:[], more:[]};
+    const key = news.key;
+    const latest = (news.latest || []).filter(n => n && n.title).slice(0, 3);
+    const more = (news.more || []).filter(n => n && n.title).slice(0, 7);
+    const item = (it, isKey) => {
+      const sum = (it.summary_ko || "").trim();
+      return '<div class="sheet-news-card ' + (isKey ? "key" : "") + '">'
+        + titleLink(it, isKey ? "n-title" : "n-item-title")
+        + (sum ? '<p class="n-sum">' + esc(sum) + '</p>' : '')
+        + '<span class="n-item-meta">' + esc(metaLine(it)) + '</span></div>';
+    };
+    if(!more.length) return "";
+    return '<section class="detail-more"><div><h3 class="sheet-group-title dim">더 많은 뉴스 (' + more.length + ')</h3><div class="sheet-items">'
+      + more.map(it => item(it, false)).join("") + '</div></div></section>';
+  }
+
+  function offboardHtml(sym){
+    const a = offInfo(sym);
+    const name = a.ko || a.name || "";
+    const ySym = encodeURIComponent(sym);
+    const gEx = a.ex === "NASDAQ" ? "NASDAQ" : (a.ex === "NYSE" ? "NYSE" : (a.ex === "NYSE Arca" ? "NYSEARCA" : (a.ex === "NYSE American" ? "NYSEAMERICAN" : "")));
+    const gUrl = "https://www.google.com/finance/quote/" + ySym + (gEx ? ":" + gEx : "");
+    return '<article class="offboard-card">'
+      + '<div class="offboard-top"><span class="offboard-sym">' + esc(sym) + '</span>' + favStar(sym)
+      + (a.ex ? '<span class="offboard-ex">' + esc(a.ex) + (a.etf ? " · ETF" : "") + '</span>' : '') + '</div>'
+      + (name ? '<div class="offboard-name">' + esc(name) + (a.ko && a.name ? ' <span style="color:var(--text-3);font-weight:500">· ' + esc(a.name) + '</span>' : '') + '</div>' : '')
+      + (!ALL && !allFailed && !name ? '<div class="offboard-name" style="color:var(--text-3)">종목 정보를 불러오는 중…</div>' : '')
+      + '<div class="offboard-note">보드 밖 종목 · 시세는 다음 업데이트에 반영</div>'
+      + '<div class="offboard-links">'
+      + '<a href="https://finance.yahoo.com/quote/' + ySym + '" target="_blank" rel="noopener noreferrer">Yahoo Finance에서 보기 ↗</a>'
+      + '<a href="' + esc(gUrl) + '" target="_blank" rel="noopener noreferrer">Google Finance에서 보기 ↗</a>'
+      + '</div>'
+      + '<div class="n-item-meta">보드 밖 종목은 이 페이지의 시세·뉴스 데이터에 포함되지 않습니다. 즐겨찾기는 이 브라우저에만 저장됩니다.</div>'
+      + '</article>';
+  }
+
+  function renderDetail(sym){
+    const body = $("#detailBody");
+    if(!body) return;
+    const session = (DATA && DATA.market && DATA.market.session) || "closed";
+    const q = lookupTicker(sym);
+    if(q){
+      const isIndex = !!(DATA.indices && DATA.indices[sym] && !(DATA.quotes && DATA.quotes[sym]));
+      let card;
+      if(isIndex){
+        const chg = fmtChg(q.change_pct);
+        const news = q.news || {};
+        const key = news.key;
+        const latest = (news.latest || []).filter(n => n && n.title).slice(0, 3);
+        const sum = key && key.summary_ko ? key.summary_ko.trim() : "";
+        card = '<article class="card" data-ticker="' + esc(sym) + '"><div class="card-top"><div class="id-col"><div class="ticker"><span>' + esc(sym) + '</span>' + favStar(sym) + '</div>'
+          + '<div class="name-ko">' + esc(q.name_ko || q.name || sym) + '</div></div>'
+          + '<div class="price-col"><div class="price-row num"><span class="price">' + fmtPrice(q.price) + '</span><span class="chg-pill ' + chg.cls + '">' + chg.t + '</span></div>' + afterHours(q, session) + '</div></div>'
+          + '<div class="news-sec"><div class="news-bar"><div class="news-bar-left"><span class="pill-tag">주요 뉴스</span></div></div>'
+          + (key ? '<div class="n-key">' + titleLink(key, "n-title") + (sum ? '<p class="n-sum">' + esc(sum) + '</p>' : '') + '<div class="n-item-meta">' + esc(metaLine(key)) + '</div></div>' : '<div class="news-empty">등록된 주요 뉴스가 없습니다.</div>')
+          + (latest.length ? '<div class="n-latest-head">최신 뉴스</div><ul class="n-list">' + latest.map(n => '<li class="n-item">' + titleLink(n, "n-item-title") + ((n.summary_ko || "").trim() ? '<p class="n-item-sum">' + esc(n.summary_ko.trim()) + '</p>' : '') + '<span class="n-item-meta">' + esc(metaLine(n)) + '</span></li>').join("") + '</ul>' : '')
+          + '</div></article>';
+      } else {
+        card = renderCard(sym, q, session);
+      }
+      // The ⋮ button inside the popup is redundant because more news is listed below.
+      card = card.replace(/<button type="button" class="more-btn"[\s\S]*?<\/button>/g, "");
+      body.innerHTML = card + moreNewsHtml(q);
+    } else {
+      body.innerHTML = offboardHtml(sym);
+    }
+  }
+
+  function openDetail(sym, trigger){
+    sym = normSym(sym);
+    const bd = $("#detailBackdrop");
+    if(!bd || !DATA) return;
+    if(!ALL && !isBoard(sym)) loadAllTickers();
+    detailSym = sym;
+    detailTrigger = trigger || null;
+    detailClosing = false;
+    renderDetail(sym);
+    $("#detailBody").scrollTop = 0;
+    bd.hidden = false;
+    bd.classList.add("open");
+    bd.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    const panel = $("#detailPop");
+    panel.getAnimations().forEach(a => a.cancel());
+    expandOpen(panel, trigger);
+    const c = $("#detailCloseBtn"); if(c) c.focus({preventScroll:true});
+  }
+
+  function closeDetail(){
+    const bd = $("#detailBackdrop");
+    if(!bd || !bd.classList.contains("open") || detailClosing) return;
+    detailClosing = true;
+    const panel = $("#detailPop");
+    let origin = detailTrigger;
+    if(origin && !origin.isConnected) origin = null;
+    if(!origin && detailSym){
+      origin = Array.from(document.querySelectorAll('[data-fav-item="' + CSS.escape(detailSym) + '"]')).map(li => li.querySelector("[data-fav-open]")).find(el => el && el.getBoundingClientRect().width) || null;
+    }
+    bd.classList.remove("open");
+    expandClose(panel, origin).then(() => {
+      panel.getAnimations().forEach(a => a.cancel());
+      bd.hidden = true;
+      bd.setAttribute("aria-hidden", "true");
+      detailClosing = false;
+      if(!$("#favDrawer").classList.contains("open")) document.body.classList.remove("modal-open");
+      if(detailTrigger && detailTrigger.isConnected) detailTrigger.focus({preventScroll:true});
+      detailTrigger = null;
+    });
+  }
+  $("#detailBackdrop").addEventListener("click", ev => { if(ev.target === $("#detailBackdrop")) closeDetail(); });
+  $("#detailCloseBtn").addEventListener("click", closeDetail);
+
+  // ---- News sheet (⋮): same expanding animation ----
+  const sheetAnim = {trigger: null, closing: false};
+  openNewsSheet = function(sym, triggerEl){
+    const q = lookupTicker(sym);
+    if(!q) return;
+    lastTriggerEl = triggerEl || null;
+    sheetAnim.trigger = triggerEl || null;
+    sheetAnim.closing = false;
+    const backdrop = $("#newsSheetBackdrop");
+    const chg = fmtChg(q.change_pct);
+    $("#sheetTitle").textContent = sym;
+    $("#sheetName").textContent = q.name_ko || q.name || "";
+    $("#sheetSub").innerHTML = '<span>' + fmtPrice(q.price) + '</span><span class="chg-pill ' + chg.cls + '">' + chg.t + '</span>';
+    const news = q.news || {key:null, latest:[], more:[]};
+    const key = news.key;
+    const latest = (news.latest || []).filter(n => n && n.title).slice(0, 3);
+    const more = (news.more || []).filter(n => n && n.title).slice(0, 7);
+    const item = (it, isKey) => {
+      const sum = (it.summary_ko || "").trim();
+      return '<div class="sheet-news-card ' + (isKey ? "key" : "") + '">' + titleLink(it, isKey ? "n-title" : "n-item-title")
+        + (sum ? '<p class="n-sum">' + esc(sum) + '</p>' : '') + '<span class="n-item-meta">' + esc(metaLine(it)) + '</span></div>';
+    };
+    let html = "";
+    if(key) html += '<section><h3 class="sheet-group-title">주요 뉴스</h3><div class="sheet-items">' + item(key, true) + '</div></section>';
+    if(latest.length) html += '<section><h3 class="sheet-group-title dim">최신 뉴스 (' + latest.length + ')</h3><div class="sheet-items">' + latest.map(it => item(it, false)).join("") + '</div></section>';
+    if(more.length) html += '<section><h3 class="sheet-group-title dim">더 많은 뉴스 (' + more.length + ')</h3><div class="sheet-items">' + more.map(it => item(it, false)).join("") + '</div></section>';
+    if(!html) html = '<div class="news-empty">표시할 뉴스가 없습니다.</div>';
+    const bodyEl = $("#sheetBody");
+    bodyEl.innerHTML = html;
+    bodyEl.scrollTop = 0;
+    backdrop.classList.add("anim");
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    const sheet = $("#newsSheet");
+    sheet.getAnimations().forEach(a => a.cancel());
+    backdrop.getAnimations().forEach(a => a.cancel());
+    expandOpen(sheet, triggerEl);
+    if(!REDUCED() && backdrop.animate) backdrop.animate([{opacity:0},{opacity:1}], {duration:220});
+    $("#sheetCloseBtn").focus({preventScroll:true});
+  };
+  closeNewsSheet = function(){
+    const backdrop = $("#newsSheetBackdrop");
+    if(!backdrop || !backdrop.classList.contains("open") || sheetAnim.closing) return;
+    sheetAnim.closing = true;
+    const sheet = $("#newsSheet");
+    backdrop.classList.remove("open");
+    backdrop.style.pointerEvents = "none";
+    if(!REDUCED() && backdrop.animate) backdrop.animate([{opacity:1},{opacity:0}], {duration:240, fill:"forwards"});
+    expandClose(sheet, sheetAnim.trigger && sheetAnim.trigger.isConnected ? sheetAnim.trigger : null).then(() => {
+      sheet.getAnimations().forEach(a => a.cancel());
+      backdrop.getAnimations().forEach(a => a.cancel());
+      backdrop.style.pointerEvents = "";
+      backdrop.classList.remove("anim");
+      backdrop.setAttribute("aria-hidden", "true");
+      sheetAnim.closing = false;
+      if(!detailOpen() && !$("#favDrawer").classList.contains("open")) document.body.classList.remove("modal-open");
+      if(lastTriggerEl && typeof lastTriggerEl.focus === "function" && lastTriggerEl.isConnected) lastTriggerEl.focus({preventScroll:true});
+      lastTriggerEl = null;
+    });
+  };
+
+  // ---- Click handling for v5 controls (capture so v4 handlers don't double-act) ----
+  document.addEventListener("click", ev => {
+    if(!(ev.target instanceof Element)) return;
+    const open = ev.target.closest("[data-fav-open]");
+    if(open){
+      ev.preventDefault(); ev.stopPropagation();
+      const drawerWasOpen = $("#favDrawer").classList.contains("open");
+      openDetail(open.getAttribute("data-fav-open"), open.closest(".fav-item") || open);
+      if(drawerWasOpen) closeDrawer(false);
+      return;
+    }
+    const star = ev.target.closest("[data-fav-toggle]");
+    if(star){
+      ev.preventDefault(); ev.stopPropagation();
+      const sym = normSym(star.getAttribute("data-fav-toggle"));
+      loadFavorites();
+      setFavorite(sym, !favorites.includes(sym));
+      return;
+    }
+    const remove = ev.target.closest("[data-fav-remove]");
+    if(remove){
+      ev.stopPropagation();
+      setFavorite(remove.getAttribute("data-fav-remove"), false);
+      return;
+    }
+    const sg = ev.target.closest("[data-suggestion-go]");
+    if(sg){
+      ev.preventDefault(); ev.stopPropagation();
+      const sym = normSym(sg.getAttribute("data-suggestion-go"));
+      closeSuggestions();
+      if(isBoard(sym)) openBoardTicker(sym);
+      else openDetail(sym, sg.closest(".suggestion") || sg);
+      return;
+    }
+  }, true);
+
+  document.addEventListener("keydown", ev => {
+    if(ev.key === "Escape"){
+      if(detailOpen()){ ev.preventDefault(); ev.stopPropagation(); closeDetail(); return; }
+      const d = $("#favDrawer");
+      if(d && d.classList.contains("open")){ ev.preventDefault(); ev.stopPropagation(); closeDrawer(true); return; }
+    }
+    // Keyboard navigation in the search dropdown
+    if(ev.target === searchInput && !$("#searchSuggestions").hidden){
+      const opts = Array.from($("#searchSuggestions").querySelectorAll(".suggestion"));
+      if((ev.key === "ArrowDown" || ev.key === "ArrowUp") && opts.length){
+        ev.preventDefault(); ev.stopPropagation();
+        let i = opts.findIndex(o => o.classList.contains("active"));
+        i = ev.key === "ArrowDown" ? Math.min(opts.length - 1, i + 1) : Math.max(0, i - 1);
+        opts.forEach(o => o.classList.remove("active"));
+        opts[i].classList.add("active");
+        opts[i].scrollIntoView({block:"nearest"});
+        return;
+      }
+      if(ev.key === "Enter"){
+        const act = opts.find(o => o.classList.contains("active")) || opts[0];
+        if(act){
+          ev.preventDefault(); ev.stopPropagation();
+          const sym = normSym(act.getAttribute("data-suggestion"));
+          closeSuggestions();
+          if(isBoard(sym)) openBoardTicker(sym);
+          else openDetail(sym, act);
+        }
+      }
+    }
+  }, true);
+
+  // ---- Drag to reorder favorites (mouse / pen) ----
+  let dragSym = null;
+  document.addEventListener("dragstart", ev => {
+    const li = ev.target instanceof Element ? ev.target.closest("[data-fav-item]") : null;
+    if(!li) return;
+    dragSym = li.getAttribute("data-fav-item");
+    li.classList.add("dragging");
+    try { ev.dataTransfer.effectAllowed = "move"; ev.dataTransfer.setData("text/plain", dragSym); } catch(e){}
+  });
+  document.addEventListener("dragover", ev => {
+    if(!dragSym) return;
+    const li = ev.target instanceof Element ? ev.target.closest("[data-fav-item]") : null;
+    document.querySelectorAll(".drop-before, .drop-after").forEach(x => x.classList.remove("drop-before", "drop-after"));
+    if(!li) return;
+    ev.preventDefault();
+    const r = li.getBoundingClientRect();
+    li.classList.add(ev.clientY < r.top + r.height / 2 ? "drop-before" : "drop-after");
+  });
+  document.addEventListener("drop", ev => {
+    if(!dragSym) return;
+    const li = ev.target instanceof Element ? ev.target.closest("[data-fav-item]") : null;
+    if(!li) return;
+    ev.preventDefault();
+    const target = li.getAttribute("data-fav-item");
+    const after = li.classList.contains("drop-after");
+    if(target !== dragSym){
+      loadFavorites();
+      favorites = favorites.filter(s => s !== dragSym);
+      let idx = favorites.indexOf(target);
+      if(idx < 0) idx = favorites.length; else if(after) idx += 1;
+      favorites.splice(idx, 0, dragSym);
+      saveFavorites();
+      renderFavorites();
+    }
+  });
+  document.addEventListener("dragend", () => {
+    dragSym = null;
+    document.querySelectorAll(".dragging, .drop-before, .drop-after").forEach(x => x.classList.remove("dragging", "drop-before", "drop-after"));
+  });
+
+  // Load the index early when favorites contain off-board tickers so names show.
+  if(favorites.some(s => !isBoard(s))) loadAllTickers();
+  const _renderShellV4 = renderShell;
+  renderShell = function(data){
+    _renderShellV4(data);
+    if(favorites.some(s => !isBoard(s))) loadAllTickers();
+  };
+  renderFavorites();
 
   if(window.BAKED_DATA && window.BAKED_DATA.quotes) apply(window.BAKED_DATA);
   else snapshotFetch();
